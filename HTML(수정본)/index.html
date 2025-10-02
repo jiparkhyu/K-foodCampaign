@@ -1,0 +1,1038 @@
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Real K-Food Catcher" />
+    <meta name="author" content="iMedia" />
+    <title>Real K-Food Catcher</title>
+</head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+<style>
+    @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendardvariable.min.css");
+
+    .poster-image {
+        max-width: 768px;
+        width: 100%;
+        height: auto;
+    }
+
+    * {
+        font-size: 16px;
+        margin: 0;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    @media (max-width: 1024px) {
+        * {
+            font-size: 12px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        * {
+            font-size: 9px;
+        }
+    }
+
+    .section-title {
+        font-size: 2.5625rem;
+
+        @media (max-width: 768px) {
+            font-size: 2rem;
+        }
+    }
+
+    .flex {
+        display: flex;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    .bold {
+        font-weight: bold;
+    }
+
+    .medium {
+        font-weight: 500;
+    }
+
+    .flex-col {
+        flex-direction: column;
+    }
+
+    .cross-center {
+        align-items: center;
+    }
+
+    .main-center {
+        justify-content: center;
+    }
+
+    .block {
+        display: block;
+    }
+
+    .main-color {
+        color: #10544f;
+    }
+
+    .yellow-color {
+        color: #fffd76;
+    }
+
+    .white-color {
+        color: #fff;
+    }
+
+    .main-background {
+        background-color: #10544f;
+    }
+
+    body {
+        overflow-x: hidden;
+        font-family: "Pretendard Variable", Pretendard, -apple-system,
+            BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI",
+            "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic",
+            "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+    }
+
+    .bg-beige {
+        background-color: #ebf3e1;
+        padding: 0 2rem;
+        overflow-x: hidden;
+    }
+
+    .bg-blue {
+        background-color: #bcdedb;
+        padding: 0 2rem;
+        overflow-x: hidden;
+    }
+
+    .imedia-realkfood {
+        overflow-x: hidden;
+        background-color: #f0f0f0;
+        font-size: 1rem;
+        margin: 0;
+    }
+
+    .imedia-realkfood-floating-menu {
+        position: fixed;
+        bottom: 16px;
+        right: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .imedia-realkfood-floating-menu-button {
+        background-color: #000;
+        color: #fff;
+        padding: 16px;
+        border-radius: 50%;
+    }
+
+    .imedia-realkfood-section-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .imedia-text-content {
+        overflow-wrap: anywhere;
+        /* 긴 단어/띄어쓰기 없는 언어(태국어 등) 강제 줄바꿈 */
+        word-break: break-word;
+        /* 크로스 브라우저 보강 */
+        white-space: normal;
+        hyphens: auto;
+        /* 지원되는 언어에서 하이픈 자동 삽입 */
+    }
+
+    .imedia-text-list>li {
+        background-image: url("./images/list_bg.png");
+        background-repeat: no-repeat;
+        background-size: contain;
+        width: 42.875rem;
+
+        height: 7.875rem;
+        display: flex;
+        position: relative;
+
+        @media (max-width: 768px) {
+            width: 38rem;
+            height: 6.875rem;
+        }
+    }
+
+    .imedia-text-list {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 1.875rem;
+
+        @media (max-width: 768px) {
+            gap: 1.25rem;
+        }
+    }
+
+    .imedia-text-list .list-title {
+        font-size: 1.375rem;
+        font-weight: 600;
+        color: #10544f;
+        margin-bottom: .625rem;
+
+        @media (max-width: 768px) {
+            margin-bottom: .125rem;
+        }
+    }
+
+    .imedia-text-list .text-container .lang-vi {
+        font-size: 0.875rem;
+
+        @media (max-width: 768px) {
+            font-size: 0.75rem;
+        }
+    }
+
+    .imedia-text-list .text-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-left: 0.5rem;
+        padding-right: 2rem;
+        line-height: 1.2;
+
+        @media (max-width: 768px) {
+            padding-left: .5rem;
+            padding-right: 1rem;
+        }
+    }
+
+    .lang-vi .imedia-text-list .text-container {
+        line-height: 1;
+        font-size: 0.875rem;
+    }
+
+    .imedia-text-list .list-content {
+        color: #10544f;
+        font-size: .875rem;
+        font-weight: 600;
+    }
+
+    .list-num {
+        position: absolute;
+        top: .9375rem;
+        left: .625rem;
+    }
+
+    .list-icon-container {
+        width: 7.0625rem;
+        flex-shrink: 0;
+        display: flex;
+        gap: .5rem;
+        color: white;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* section 4 */
+    .section4-container {
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+        height: 18.75rem;
+        width: 18.75rem;
+        background-image: url("./images/section4_bg.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+
+        @media (max-width: 768px) {
+            width: 15rem;
+            height: 15rem;
+            gap: .25rem;
+        }
+    }
+
+    .section4-bg {
+        padding: 1.875rem 2.5rem;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: start;
+        align-items: start;
+        color: white;
+
+        @media (max-width: 768px) {
+            padding: 1.5rem 1.5rem;
+        }
+
+    }
+
+    .section4-bg>li {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: .25rem;
+        margin-top: .25rem;
+        text-align: left;
+
+        @media (max-width: 768px) {
+            font-size: 0.875rem;
+            margin-bottom: .125rem;
+            margin-top: .125rem;
+        }
+    }
+
+    .section4-bg>span {
+        font-size: 1rem;
+        text-align: left;
+
+        @media (max-width: 768px) {
+            font-size: .675rem;
+        }
+    }
+
+    .span-caption {
+        font-size: .675rem;
+
+        @media (max-width: 768px) {
+            font-size: .5rem;
+        }
+    }
+
+    .section4-bg-caption {
+        font-size: .8125rem;
+        text-align: left;
+        margin-top: .5rem;
+    }
+
+    /* last section */
+
+    .last-section-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        margin-top: 2.5rem;
+    }
+
+    .last-section-list>li {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: center;
+        text-align: left;
+        gap: .5rem;
+        background-image: url("./images/section5_bg.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 42.875rem;
+        height: 6.625rem;
+        padding-left: 3.125rem;
+        color: white;
+
+        @media (max-width: 768px) {
+            width: 38rem;
+            height: 5.625rem;
+            padding-left: 2.5rem;
+            gap: .25rem;
+            padding-left: 1.25rem;
+        }
+    }
+
+    .last-section-list>li>h3 {
+        font-size: 1.375rem;
+        font-weight: 600;
+
+        @media (max-width: 768px) {
+            font-size: 1.125rem;
+        }
+    }
+
+    .last-section-list>li>span {
+        font-size: 1.0625rem;
+        font-weight: 600;
+
+        @media (max-width: 768px) {
+            font-size: .875rem;
+        }
+    }
+
+    .section5-example {
+        margin-top: 3.25rem;
+        display: flex;
+        gap: 3.125rem;
+
+        @media (max-width: 768px) {
+            gap: 1.25rem;
+        }
+    }
+
+    .section5-example-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: start;
+        gap: 1.25rem;
+        width: 13.5rem;
+    }
+
+    .section5-example-item-image-container {
+        width: 11.875rem;
+        height: 11.875rem;
+        background-color: white;
+        border-radius: 1.25rem;
+        border: 1px solid #10544f;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .section5-example-item-image-container>img {
+        width: 8.5625rem;
+    }
+
+    .section5-example-item-text {
+        font-size: .875rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #10544f;
+    }
+
+    .bubble-text>span {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: 500;
+        line-height: 1.5;
+    }
+
+    .section4-wrapper {
+        margin-top: 1.375rem;
+        background-image: url("./images/section4_bg.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
+    .section4-text-content {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        padding: 4.8rem 1.75rem 5rem 2.75rem;
+        color: #10544f;
+    }
+
+    .section4-text-content>h1 {
+        font-size: 1.4063rem;
+        font-weight: 600;
+        border-bottom: 1px solid #10544f;
+        text-align: left;
+        width: 100%;
+        padding-bottom: .25rem;
+        font-weight: 600;
+    }
+
+    .section4-text-content>h1.lang-vi {
+        padding-bottom: .1625rem;
+    }
+
+    .section4-text-content>li {
+        font-size: 1.125rem;
+        text-align: left;
+        margin-top: .55rem;
+        font-weight: 600;
+    }
+
+    .lang-vi .section4-text-content>li {
+        margin-top: .25rem;
+    }
+
+    .section4-text-content>span {
+        display: block;
+        padding-left: 1.55em;
+        text-align: left;
+    }
+
+    .coupon-bubble {
+        position: relative;
+    }
+
+    .coupon-bubble-text {
+        color: #10544f;
+        background-color: white;
+        border-radius: 1.25rem;
+        box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+        padding: 2.5rem;
+        width: 13.725rem;
+        text-align: center;
+        font-size: .8375rem;
+    }
+
+    .coupon-bubble-text>h5 {
+        font-size: 1rem;
+        font-weight: 700;
+    }
+</style>
+
+<body class="imedia-realkfood">
+    <!-- section 1-->
+    <section class="imedia-realkfood-section">
+        <div class="imedia-realkfood-section-content bg-beige flex flex-col cross-center main-center relative poster"
+            style="padding-top: 2.5rem; padding-bottom: 4.0625rem">
+            <img src="./images/logo.png" alt="realkfood-poster" style="width: 12rem;">
+            <img src="./images/title.png" alt="realkfood-poster" style="margin-top: 3.75rem; width: 39.25rem;">
+
+        </div>
+
+        <!-- section 2 -->
+        <div class="imedia-realkfood-section-content bg-blue" style="padding: 4.3125rem 0">
+            <h1 class="imedia-text-content main-color section-title text-center" data-aos="fade-up"
+                data-language-ko='K-푸드, 이제 제대로 확인하고 맛있게 즐기세요!' data-language-zh='认准正品K-Food，享受地道美味！'
+                data-language-vi='K-Food, kiểm tra kỹ lưỡng, thưởng thức ngon miệng!'
+                data-language-th='K-Food, now check it out properly and enjoy it deliciously!'>K-푸드, 이제 제대로 확인하고 맛있게 즐기세요!</h1>
+            <div
+                style="display: flex; align-items: center; justify-content: center; margin-top: 2.5rem; margin-bottom: 2.5rem;">
+                <div style="width: 28.25rem;">
+                    <div class="main-color bubble-text"
+                        style="background-color: white; padding: 2.5rem; border-radius: 1.25rem; box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);">
+                        <span class="imedia-text-content" data-language-ko='내가 아는 K-푸드와 뭔가 다르다면? '
+                            data-language-zh='和你熟悉的K-Food不太一样？'
+                            data-language-vi='Nếu có gì đó khác biệt so với K-Food mà bạn biết?'
+                            data-language-th='If something feels different from the K-Food you know,'>내가 아는 K-푸드와 뭔가 다르다면?
+                        </span>
+                        <span class="imedia-text-content" style="font-weight: 700;" data-language-ko='지금 확인하고, 알려주세요!'
+                            data-language-zh='立即参与反馈！' data-language-vi='Hãy kiểm tra và báo cho chúng tôi ngay!'
+                            data-language-th='check it now and let us know right away!'>지금 확인하고, 알려주세요!</span>
+                        <br />
+                        <span class="imedia-text-content"
+                            data-language-ko='진짜 한국의 맛, K-푸드의 진짜 가치를<br />소비자의 눈으로 함께 지켜주세요'
+                            data-language-zh='擦亮双眼辨真伪，<br/>守护真正的韩国风味与K-Food价值！'
+                            data-language-vi='Hãy cùng bảo vệ hương vị và giá trị đích thực của K-Food bằng con mắt của người tiêu dùng'
+                            data-language-th='Let’s protect the original taste and true value of K-Food through the eyes of consumers.'>진짜
+                            한국의 맛, K-푸드의 진짜 가치를 소비자의 눈으로 함께 지켜주세요</span>
+                    </div>
+                </div>
+                <img src="./images/charactor.png" alt="realkfood-logo" style="width: 12.25rem;" />
+            </div>
+
+            <button onclick="onClickRealkfoodButton()" style="
+            margin-top: 1.0625rem;
+            padding: 1.25rem 0;
+            width: 32.5rem;
+            border-radius: 0.875rem;
+          " class="main-background flex flex-col main-center cross-center">
+                <span class="block yellow-color medium imedia-text-content" style="font-size: 1.125rem"
+                    data-language-ko='로그인 없이 누구나 참여 가능!' data-language-zh='无需登录，人人可参与！'
+                    data-language-vi='Ai cũng có thể tham gia, không cần đăng nhập!'
+                    data-language-th='Open to everyone — no login required!'>
+                    로그인 없이 누구나 참여 가능!
+                </span>
+                <span class="block white-color bold imedia-text-content text-center"
+                    style="font-size: 2.25rem; margin-top: 0.375rem" data-language-ko='참여하기' data-language-zh='参与活动'
+                    data-language-vi='Tham gia' data-language-th='Join Now'>
+                    참여하기
+                </span>
+            </button>
+            <span class="imedia-text-content"
+                style="font-size: .875rem;font-weight: 600;display: block;padding: .875rem;text-align: center;"
+                data-language-ko='K-푸드 해외 소비자 인식 제고 캠페인 관련 문의: klogo@at.or.kr'
+                data-language-zh='海外K-Food消费者正品守护活动咨询，请发送邮件至klogo@at.or.kr'
+                data-language-vi='Chiến dịch nâng cao nhận thức của người tiêu dùng nước ngoài về K-Food. Liên hệ liên quan: klogo@at.or.kr'
+                data-language-th='Inquiries regarding the K-Food Global Consumer Awareness Campaign: klogo@at.or.kr'>K-푸드
+                해외 소비자 인식 제고 캠페인 관련 문의: klogo@at.or.kr</span>
+        </div>
+
+        <!-- section 3 -->
+        <div class="imedia-realkfood-section-content bg-beige" style="padding-top: 3.75rem; padding-bottom: 6.25rem">
+            <div class="flex" style="margin-top: 2.125rem;gap: 0.25rem" data-aos="fade-up">
+                <h1 class="imedia-text-content main-color bold section-title text-center"
+                    data-language-ko='진짜 K-푸드 선택을 위한 체크포인트' data-language-zh='正品K-Food鉴别指南'
+                    data-language-vi='Những điểm cần lưu ý để chọn mua K-Food chính hãng'
+                    data-language-th='Checkpoints for Choosing Original K-Food'>
+                    진짜 K-푸드 선택을 위한 체크포인트
+                </h1>
+                <img src="./images/check.png" alt="realkfood-logo" style="width: 2.8125rem; height: 2.8125rem;"
+                    class="show-on-ko">
+            </div>
+
+            <ul style="margin-top: 2.4375rem" class="imedia-text-list">
+                <li>
+                    <img src="./images/list_num1.png" alt="realkfood-logo" style="width: 1.125rem" class="list-num" />
+                    <div class="list-icon-container">
+                        <img src="./images/list_icon1.png" alt="realkfood-logo" style="width: 2.5rem;" />
+                    </div>
+                    <div class="text-container">
+                        <h3 class="list-title imedia-text-content" data-language-ko='Real K-푸드와 비교'
+                            data-language-zh='真假K-Food对比' data-language-vi='So sánh với sản phẩm K-Food thật'
+                            data-language-th='Compare with the Original K-Food'>Real K-푸드와 비교</h3>
+                        <span class="list-content imedia-text-content"
+                            data-language-ko='평소에 알고 있던, 혹은 브랜드 공식 웹사이트에서 확인한 K-푸드와 비교했을 때<br/>상표,디자인에 차이가 있다면!'
+                            data-language-zh='对比熟知的产品或品牌官网的K-Food，发现商标/设计存在差异'
+                            data-language-vi='Nếu nhãn hiệu hoặc thiết kế có điểm khác biệt so với sản phẩm K-Food bạn thường biết hoặc khác với hình ảnh trên website chính thức của thương hiệu!'
+                            data-language-th='If you notice any differences in the brand name or design compared to the<br/> K-Food you usually know, or what you see on the brand’s official website!'>평소에
+                            알고 있던, 혹은 브랜드 공식 웹사이트에서 확인한 K-푸드와 비교했을 때<br />상표,디자인에 차이가 있다면!</span>
+                        <span class="list-content imedia-text-content"
+                            data-language-ko='그리고 포장재질 또는 구성물에서 다른 점이 보인다면 한번 더 확인해보세요!'
+                            data-language-zh='如包装材质或产品成分存在异常，请务必仔细核查'
+                            data-language-vi='Hoặc nếu có sự khác biệt về chất liệu bao bì hoặc thành phần sản phẩm, hãy kiểm tra lại một lần nữa!'
+                            data-language-th='And if there are variations in the packaging material or product contents, please make sure to double-check before making your choice!'>그리고
+                            포장재질 또는 구성물에서 다른 점이 보인다면 한번 더 확인해보세요!</span>
+                    </div>
+                </li>
+
+                <li>
+                    <img src="./images/list_num2.png" alt="realkfood-logo" style="width: 1.125rem" class="list-num" />
+                    <div class="list-icon-container">
+                        <img src="./images/list_icon3.png" alt="realkfood-logo" style="width: 2.5rem;" />
+                    </div>
+                    <div class="text-container">
+                        <h3 class="list-title imedia-text-content" data-language-ko='한국산 여부 확인'
+                            data-language-zh='确认原产国是否为韩国' data-language-vi='Kiểm tra có đúng xuất xứ Hàn Quốc không'
+                            data-language-th='Check the Country of Origin'>한국산 여부 확인</h3>
+                        <span class="list-content imedia-text-content"
+                            data-language-ko='패키지에 한글 표기로 한국산으로 보이는 제품이지만, 라벨에는 원산지 또는 제조사가 타 국가로 기재되어 있다면! 그리고 오타나 오역, 문법 오류 등 어색한 한글 문구가 있고 라벨의 원산지 또는제조사가 타 국가로 기재되어 있다면 한번 더 확인하세요!'
+                            data-language-zh='当包装韩文标识看似"韩国产"，但标签原产地或制造商实为其他国家产时！如同时存在：韩文错译，错别字，语法错误或者原产地或制造商标注非韩国，请复查核实！'
+                            data-language-vi='Nếu sản phẩm có chữ tiếng Hàn trên bao bì để trông giống hàng Hàn Quốc, nhưng trên nhãn mác lại ghi xuất xứ hoặc nhà sản xuất là một quốc gia khác!Nếu có câu chữ tiếng Hàn không tự nhiên, sai chính tả hoặc dịch sai, có lỗi ngữ pháp; đồng thời nhãn mác ghi xuất xứ hoặc nhà sản xuất là một quốc gia khác, hãy kiểm tra lại một lần nữa!'
+                            data-language-th='If the packaging has Korean text that makes it look like a Korean product,<br/> but the label states the country of origin or manufacturer as another country, watch out! And if you find awkward Korean phrases, typos, mistranslations,<br/> or grammar errors, while the label still lists another country as the origin or manufacturer, make sure to double-check once again before purchasing!'>패키지에
+                            한글 표기로 한국산으로 보이는 제품이지만, 라벨에는 원산지 또는 제조사가 타 국가로 기재되어 있다면!
+                            그리고 오타나 오역, 문법 오류 등 어색한 한글 문구가 있고 라벨의 원산지 또는제조사가 타 국가로 기재되어 있다면 한번 더 확인하세요!</span>
+                    </div>
+                </li>
+                <li>
+                    <img src="./images/list_num3.png" alt="realkfood-logo" style="width: 1.125rem" class="list-num" />
+                    <div class="list-icon-container">
+                        <img src="./images/list_icon2.png" alt="realkfood-logo" style="width: 2.5rem;" />
+                    </div>
+                    <div class="text-container">
+                        <h3 class="list-title imedia-text-content" data-language-ko='가격확인' data-language-zh='确认价格'
+                            data-language-vi='Kiểm tra giá thành' data-language-th='Check the Price'>가격확인</h3>
+                        <span class="list-content imedia-text-content"
+                            data-language-ko='일반적인 K-푸드의 가격과 비교해서 너무 저렴하다면 한번 더 확인해보세요!'
+                            data-language-zh='若价格明显低于常规K-Food市场价，请务必仔细核查'
+                            data-language-vi='Nếu rẻ hơn nhiều so với mức giá thông thường của K-Food, hãy kiểm tra thêm một lần nữa!'
+                            data-language-th='If the product is much cheaper compared to the usual price of K-Food,<br/>make sure to double-check before you buy!'>일반적인 K-푸드의
+                            가격과 비교해서 너무 저렴하다면 한번 더 확인해보세요!</span>
+                    </div>
+                </li>
+            </ul>
+            <img src="./images/title2.png" alt="realkfood-logo" style="width: 17.1875rem; margin-top: 4.0625rem;" />
+            <h1 class="imedia-text-content main-color bold text-center" style="font-size: 2.1875rem; margin-top: .75rem"
+                data-aos="fade-up" data-language-ko='하나라도 해당된다면, 지금 바로 알려주세요!' data-language-zh='符合任一情况，请立即告诉我们！'
+                data-language-vi='Nếu phát hiện bất kỳ dấu hiệu nào, hãy báo ngay cho chúng tôi!'
+                data-language-th='Spot any of these signs? Report it to us immediately!' style="margin-top: 2.125rem">
+                하나라도 해당된다면, 지금 바로 알려주세요!
+            </h1>
+        </div>
+
+        <!-- section 4 -->
+        <div style="padding-top: 3.4375rem; padding-bottom: 2.5rem"
+            class="bg-blue flex flex-col cross-center text-center">
+            <h1 class="imedia-text-content main-color bold section-title" data-aos="fade-up"
+                data-language-ko='지금 바로 캠페인에 참여하여,<br />K-푸드를 지켜주세요!' data-language-zh='马上参与活动<br />共同守护K-Food！'
+                data-language-vi='Tham gia chiến dịch ngay bây giờ<br />Hãy bảo vệ K-Food!'
+                data-language-th='Take part in the campaign today<br/>protect K-Food together!' style="margin-top: 2rem">지금 바로
+                캠페인에 참여하여,<br />K-푸드를 지켜주세요!</h1>
+
+            <h2 style="font-size: 1.875rem; margin-top: 2.5rem" class="main-color imedia-text-content"
+                data-language-ko='참여 방법' data-language-zh='参与方式' data-language-vi='Cách thức tham gia'
+                data-language-th='How to Join'>참여 방법</h2>
+
+            <!-- section 4 wrapper -->
+            <div style="width: 43.125rem;height: 33.4375rem;" class="section4-wrapper">
+                <div class="section4-text-content">
+                    <h1 class="imedia-text-content" data-language-ko='대상' data-language-zh='举报范围'
+                        data-language-vi='Đối tượng' data-language-th='Target'>대상</h1>
+                    <li class="imedia-text-content" data-language-ko='특정 K-푸드와 유사한 타국산 농식품'
+                        data-language-zh='存在K-Food仿冒嫌疑的他国农食品'
+                        data-language-vi='Thực phẩm và nông sản xuất xứ từ quốc gia khác trông giống sản phẩm K-Food'
+                        data-language-th='Agricultural or food products from other countries that resemble specific K-Food products'>특정 K-푸드와 유사한 타국산 농식품
+                    </li>
+                    <span class="imedia-text-content" data-language-ko='특정 K-푸드 제품과 유사한 상표, 디자인, 제품명 사용'
+                        data-language-zh='使用和知名K-Food品牌类似的商标设计、产品名'
+                        data-language-vi='Sử dụng nhãn hiệu, thiết kế, tên sản phẩm tương tự với K-Food'
+                        data-language-th='Use of trademarks, designs, or product names similar to specific K-Food products'>특정 K-푸드 제품과 유사한 상표, 디자인,
+                        제품명 사용</span>
+                    <li class="imedia-text-content" data-language-ko='한국산으로 혼동되는 타국산 농식품'
+                        data-language-zh='易被误认为韩国产的他国农食品'
+                        data-language-vi='Thực phẩm và nông sản xuất xứ từ quốc gia khác bị nhầm lẫn là hàng Hàn Quốc'
+                        data-language-th='Misidentified foreign food products as Korean'>한국산으로
+                        혼동되는 타국산 농식품</li>
+                    <span class="imedia-text-content" data-language-ko='한글 표기로 한국산으로 착각할 수 있으나 원산지, 제조사는 타국가인 제품'
+                        data-language-zh='韩文标识易被误认为韩国产，但实际原产地及制造商为他国的产品'
+                        data-language-vi='Sản phẩm có chữ tiếng Hàn khiến người mua nhầm tưởng là hàng Hàn Quốc, nhưng xuất xứ hoặc nhà sản xuất là một quốc gia khác'
+                        data-language-th='Foreign products with Korean-language packaging but non-Korean origin label'>한글
+                        표기로 한국산으로 착각할 수 있으나 원산지, 제조사는 타국가인 제품</span>
+
+                    <h1 class="imedia-text-content" style="margin-top: 1.5rem" data-language-ko='필요항목'
+                        data-language-zh='必填信息' data-language-vi='Thông tin cần có'
+                        data-language-th='Required Information'>필요항목</h1>
+                    <li class="imedia-text-content" data-language-ko='제품정보' data-language-zh='产品信息'
+                        data-language-vi='Thông tin sản phẩm' data-language-th='Product Information'>제품정보</li>
+                    <span class="imedia-text-content" data-language-ko='제품/브랜드명, 가격, 국가, 판매처, 발견일자'
+                        data-language-zh='产品/品牌名，价格，国家，售卖处，发现日期'
+                        data-language-vi='Tên sản phẩm/thương hiệu, giá bán, quốc gia, điểm bán hàng, ngày phát hiện'
+                        data-language-th='Product/brand name, price, country, place of sale, date of discovery'>제품/브랜드명,
+                        가격, 국가, 판매처, 발견일자</span>
+                    <li class="imedia-text-content" data-language-ko='제품사진' data-language-zh='产品照片'
+                        data-language-vi='Ảnh sản phẩm' data-language-th='Product Photos'>제품사진</li>
+                    <span class="imedia-text-content"
+                        data-language-ko='제품 앞면 및 뒷면<span class="span-caption">(라벨의 제조사, 원산지 선명하게 보이는 사진)</span>'
+                        data-language-zh='正反面拍摄<span class="span-caption">（需提供标签制造商、原产地信息清晰可见的照片）</span>'
+                        data-language-vi='Ảnh mặt trước và mặt sau <span class="span-caption">(Ảnh chụp rõ nhà sản xuất, xuất xứ trên nhãn mác)</span>'
+                        data-language-th='Front and back of the product <span class="span-caption">(photos clearly showing the manufacturer and country of origin on the label)</span>'>제품
+                        앞면 및 뒷면<span class="span-caption">(라벨의 제조사, 원산지 선명하게 보이는 사진)</span></span>
+                    <li class="imedia-text-content" data-language-ko='특이사항' data-language-zh='可疑细节'
+                        data-language-vi='Điểm khác biệt' data-language-th='Special Notes'>특이사항</li>
+                    <span class="imedia-text-content"
+                        data-language-ko='K-푸드와의 유사성 또는 혼동 사유<span class="span-caption">(상세히 기재)</span>'
+                        data-language-zh='K-Food的相似点或易混淆原因<span class="span-caption">（需详细说明）</span>'
+                        data-language-vi='Điểm tương đồng hoặc lý do gây nhầm lẫn với sản phẩm K-Food <span class="span-caption">(Viết chi tiết)</span>'
+                        data-language-th='Similarities to K-Food or reasons for confusion <span class="span-caption">(Described in detail)</span>'>K-푸드와의
+                        유사성 또는 혼동 사유<span class="span-caption">(상세히 기재)</span></span>
+                </div>
+
+            </div>
+
+            <h2 style="font-size: 1.875rem; margin-top: 5.125rem" class="main-color imedia-text-content"
+                data-language-ko='경품 안내' data-language-zh='奖品信息' data-language-vi='Thông tin quà tặng'
+                data-language-th='Gift Information'>경품 안내</h2>
+            <h4 style="margin-top: 1.125rem;font-size: 1.5rem;font-weight: 600" class="main-color imedia-text-content"
+                data-language-ko='K-푸드를 지켜주신 소비자 여러분들께, 감사의 선물을 준비했어요' data-language-zh='为守护K-Food的消费者准备了答谢好礼！'
+                data-language-vi='Chúng tôi đã chuẩn bị quà tặng để cảm ơn người tiêu dùng bảo vệ K-Food'
+                data-language-th='We have prepared special gifts to thank consumers who protect K-Food'>K-푸드를 지켜주신
+                소비자 여러분들께,
+                감사의 선물을 준비했어요</h4>
+
+
+            <!-- 경품 -->
+            <div style="display: flex;">
+                <div style="display: flex; align-items: center; gap: .625rem;">
+                    <div
+                        style="display: flex;flex-direction: column; align-items: center; gap: .625rem; padding-top: 2.25rem;">
+                        <img style="width: 11.75rem;" src="./images/coupon.png" alt="realkfood-gift">
+                        <span
+                            style="font-size: .9375rem; font-weight: 600; display: block; transform: translateY(-2.5rem); max-width: 12.5rem"
+                            class="imedia-text-content main-color" data-language-ko='1만원 상당 모바일 쿠폰'
+                            data-language-zh='价值1万韩元的手机优惠券' data-language-vi='Phiếu quà tặng di động trị giá 10,000 won'
+                            data-language-th='Mobile Gift Coupon worth KRW 10,000'>1만원 상당 모바일 쿠폰</span>
+                    </div>
+                    <div class="flex" style="align-items: center;">
+                        <div class="coupon-bubble-text">
+                            <span class="imedia-text-content" data-language-ko='캠페인에 참여해주신 분들 중<br />추첨을 통해'
+                                data-language-zh='将从有效<br/>参与者中'
+                                data-language-vi='Chúng tôi sẽ bốc thăm<br/>chọn ra 100 người trong số'
+                                data-language-th='Join the campaign for a<br/>chance to win!'>
+                                캠페인에 참여해주신 분들 중
+                                <br />추첨을 통해
+                            </span>
+                            <h5 class="imedia-text-content" data-language-ko='총 100분께<br />선물을 드려요!'
+                                data-language-zh='抽取100人<br/>赠送礼品！'
+                                data-language-vi='những người tham gia chiến dịch<br/>và gửi quà tặng!'
+                                data-language-th='100 lucky participants<br/>will receive gifts!'>
+                                총 100분께<br />선물을 드려요!
+                            </h5>
+                        </div>
+                        <img style="width: 14.5rem;" src="./images/coupon_charactor.png" alt="realkfood-charactor">
+                    </div>
+                </div>
+            </div>
+
+
+            <button onclick="onClickRealkfoodButton()" style="
+            margin-top: 2.3125rem;
+            padding: 1.25rem 0;
+            width: 32.5rem;
+            border-radius: 0.875rem;
+          " class="main-background flex flex-col main-center cross-center" onclick="">
+                <span class="block yellow-color medium imedia-text-content" style="font-size: 1.125rem"
+                    data-language-ko='로그인 없이 누구나 참여 가능!' data-language-zh='无需登录，人人可参与！'
+                    data-language-vi='Ai cũng có thể tham gia, không cần đăng nhập!'
+                    data-language-th='No login needed, anyone can join!'>
+                    로그인 없이 누구나 참여 가능!
+                </span>
+                <span class="block white-color bold imedia-text-content text-center"
+                    style="font-size: 2.25rem; margin-top: 0.375rem" data-language-ko='지금 바로 캠페인 참여하기'
+                    data-language-zh='立即参与行动' data-language-vi='Tham gia chiến dịch<br/>ngay bây giờ'
+                    data-language-th='Join the campaign now'>
+                    지금 바로 캠페인 참여하기
+                </span>
+            </button>
+
+            <!-- caution -->
+            <span style="display: block; margin-top: 14;font-size: .875rem; font-weight: 600;"
+                class="imedia-text-content" data-language-ko='허위, 중복 참여 또는 캠페인 취지와 무관한 건은 증정 대상에서 제외됩니다.'
+                data-language-zh='虚假/重复提交或无关内容将取消资格'
+                data-language-vi='Những trường hợp thông tin giả tạo, tham gia trùng lặp hoặc không liên quan đến mục đích chiến dịch sẽ bị loại khỏi đối tượng nhận quà.'
+                data-language-th='Any false, duplicate, or irrelevant entries will not be eligible for gifts.'>허위,
+                중복 참여 또는 캠페인 취지와 무관한
+                건은 증정 대상에서 제외됩니다</span>
+    </section>
+
+
+    <!-- last section -->
+    <div class="bg-beige flex flex-col cross-center main-center" style="padding-top: 5.3125rem; padding-bottom: 2.5rem">
+        <h1 class="imedia-text-content main-color bold section-title show-on-ko" data-aos="fade-up"
+            data-language-ko='K-푸드는 이렇게 대응하고 있어요!' data-language-zh='K-Food 是如何应对的！'
+            data-language-vi='K-Food được đối phó như thế nào!' data-language-th='K-Food จะตอบสนองอย่างไร!'
+            style="margin-top: 2.125rem">
+            실제 모방품 사례</h1>
+
+        <h2 style="margin-top: 2.5625rem;font-size: 1.5rem;" class="imedia-text-content show-on-ko"
+            data-language-ko='모방품 근절을 위한 다각적인 보호 활동' data-language-zh='为根除仿冒品而开展的多方位保护活动'
+            data-language-vi='Các hoạt động bảo vệ đa dạng nhằm loại bỏ hàng nhái'
+            data-language-th='กิจกรรมปกป้องเชิงรุกหลากหลายมิติ เพื่อต่อต้านสินค้าลอกเลียนแบบ'>모방품 근절을 위한 다각적인 보호 활동
+        </h2>
+
+
+        <ul class="last-section-list show-on-ko">
+            <li>
+                <h3 class="imedia-text-content" data-language-ko='해외 상표 및 디자인 등록 확대' data-language-zh='扩大海外商标与外观设计注册'
+                    data-language-vi='Mở rộng đăng ký nhãn hiệu và thiết kế ở nước ngoài'
+                    data-language-th='ขยายการจดทะเบียนเครื่องหมายการค้าและดีไซน์ในต่างประเทศ'>해외 상표 및 디자인 등록 확대
+                </h3>
+                <span class="imedia-text-content"
+                    data-language-ko='주요 K-푸드 브랜드들의 해외 지식재산권 등록을 지원하여, 법적 보호 장치를 마련하고 있어요.'
+                    data-language-zh='支持主要 K-Food 品牌进行海外知识产权注册，建立法律保护装置。'
+                    data-language-vi='Hỗ trợ các thương hiệu K-Food lớn đăng ký sở hữu trí tuệ ở nước ngoài, tạo cơ chế bảo vệ pháp lý.'
+                    data-language-th='สนับสนุนแบรนด์ K-Food หลักในการจดทะเบียนทรัพย์สินทางปัญญาในต่างประเทศ เพื่อสร้างกลไกคุ้มครองทางกฎหมาย'>주요
+                    K-푸드 브랜드들의 해외 지식재산권 등록을 지원하여, 법적 보호 장치를 마련하고 있어요.</span>
+
+            </li>
+            <li>
+                <h3 class="imedia-text-content" data-language-ko='모니터링 및 현지 대응 지원' data-language-zh='监测与当地应对支持'
+                    data-language-vi='Giám sát và hỗ trợ ứng phó tại địa phương'
+                    data-language-th='ติดตามและสนับสนุนการดำเนินการในพื้นที่'>모니터링 및 현지 대응 지원
+
+                </h3>
+                <span class="imedia-text-content" data-language-ko='위조/모방품 유통 여부를 모니터링하고 위반 사항 발견시 업체의 법적조치를 지원합니다.'
+                    data-language-zh='监控假冒/仿冒品的流通情况，发现违规时支持企业采取法律措施。'
+                    data-language-vi='Theo dõi việc lưu hành hàng giả/nhái và hỗ trợ doanh nghiệp thực hiện biện pháp pháp lý khi phát hiện vi phạm.'
+                    data-language-th='ติดตามการกระจายสินค้าปลอม/เลียนแบบ และสนับสนุนการดำเนินคดีทางกฎหมายเมื่อพบการละเมิด'>위조/모방품
+                    유통 여부를 모니터링하고 위반 사항 발견시 업체의 법적조치를 지원합니다.</span>
+
+            </li>
+            <li>
+                <h3 class="imedia-text-content" data-language-ko='K-푸드 로고를 통한 한국산 식별 지원'
+                    data-language-zh='通过K-Food标识支持识别韩国产'
+                    data-language-vi='Hỗ trợ nhận diện hàng Hàn Quốc thông qua logo K-Food'
+                    data-language-th='สนับสนุนการระบุสินค้าจากเกาหลีผ่านโลโก้ K-Food'>K-푸드 로고를 통한 한국산 식별 지원
+
+                </h3>
+                <span class="imedia-text-content"
+                    data-language-ko='한국산 수출 농식품에만 부착할 수 있는 K-푸드 로고를 제작하여 수출기업에 사용 지원하고 있어요. <br/>(해외 51개국 상표등록 완료)'
+                    data-language-zh='制作仅可贴附于韩国产出口农食品的K-Food标识，并支持出口企业使用。（已在海外51个国家完成商标注册）'
+                    data-language-vi='Thiết kế logo K-Food chỉ được dán trên nông thực phẩm xuất khẩu của Hàn Quốc và hỗ trợ doanh nghiệp xuất khẩu sử dụng. (Đã đăng ký nhãn hiệu tại 51 quốc gia)'
+                    data-language-th='จัดทำโลโก้ K-Food ที่ใช้ได้เฉพาะกับสินค้าเกษตรและอาหารส่งออกของเกาหลี และสนับสนุนการใช้งานแก่ผู้ส่งออก (จดทะเบียนเครื่องหมายการค้าแล้วใน 51 ประเทศ)'>한국산
+                    수출 농식품에만 부착할 수 있는 K-푸드 로고를 제작하여 수출기업에 사용 지원하고 있어요. <br />(해외 51개국 상표등록 완료)</span>
+
+            </li>
+        </ul>
+
+
+        <h3 style="margin-top: 4.625rem;font-size: 1.875rem;" class="main-color imedia-text-content show-on-ko"
+            data-language-ko='실제 모방품 사례' data-language-zh='典型仿冒案例' data-language-vi='Ví dụ thực tế về hàng nhái'
+            data-language-th='ตัวอย่างจริงของสินค้าลอกเลียนแบบ'>실제 모방품 사례</h3>
+        <h4 style="margin-top: 1.5625rem;text-align: center;line-height: 1.5;font-size: 1.5rem;"
+            class="main-color imedia-text-content show-on-ko"
+            data-language-ko='K-푸드의 인기와 인지도를 악용해 정품과 유사한 디자인, 상표, 한글 표기 등을<br/>이용한 모방제품이 유통되고 있습니다.'
+            data-language-zh='利用K-Food知名度，仿制正品包装，商标，韩文标识'
+            data-language-vi='Lợi dụng sự nổi tiếng và độ nhận diện của K-Food, những sản phẩm đạo nhái sử dụng thiết kế, nhãn hiệu và ghi tiếng Hàn giống hàng thật đang được lưu thông.'
+            data-language-th='สินค้าลอกเลียนแบบที่ใช้ประโยชน์จากความนิยมของ K-Food ด้วยดีไซน์ โลโก้ และการเขียนภาษาเกาหลีที่คล้ายกับสินค้าของแท้ กำลังวางจำหน่ายอย่างแพร่หลาย'>
+            K-푸드의 인기와 인지도를 악용해 정품과 유사한 디자인, 상표, 한글 표기 등을<br />이용한 모방제품이 유통되고 있습니다.</h4>
+
+        <div class="section5-example show-on-ko">
+            <div class="section5-example-item">
+                <div class="section5-example-item-image-container">
+                    <img src="./images/section5_example1.png" alt="realkfood-example1">
+                </div>
+                <div class="section5-example-item-text imedia-text-content"
+                    data-language-ko='제품 고유 캐릭터 및 색 배치, 디자인 등 외관을 유사하게 위조' data-language-zh='伪造产品标志性图案、配色及外包装设计'
+                    data-language-vi='Làm giả nhân vật đặc trưng, phối màu, thiết kế để cho bề ngoài giống với sản phẩm thật'
+                    data-language-th='ลอกเลียนแบบลักษณะเด่นของสินค้า การจัดวางสี และดีไซน์ภายนอกให้เหมือนของแท้'>
+                    제품 고유 캐릭터 및 색 배치, 디자인 등 외관을 유사하게 위조
+                </div>
+            </div>
+
+            <div class="section5-example-item">
+                <div class="section5-example-item-image-container">
+                    <img src="./images/section5_example2.png" alt="realkfood-example2">
+                </div>
+                <div class="section5-example-item-text imedia-text-content"
+                    data-language-ko="박스 전면에 '한국배' 표기 및 박스<br/>측면에 'Product of XXX(타국가)'<br/>기재로 한국산으로 오인 구매 유도"
+                    data-language-zh='包装正面标注한국배(韩国产梨)，侧面小字标注Product of XXX(其他国家)'
+                    data-language-vi='Ghi "Lê Hàn Quốc" ở mặt trước hộp nhưng ghi "Product of XXX(quốc gia khác)" ở mặt bên, khiến người tiêu dùng nhầm là hàng Hàn Quốc và mua hàng'
+                    data-language-th='บนกล่องหน้าสินค้ามีคำว่า 한국배(ลูกสาลี่เกาหลี) แต่ด้านข้างกล่องเขียนว่า Product of XXX(ประเทศอื่น) ทำให้ผู้บริโภคสับสนคิดว่าเป็นผลิตภัณฑ์ที่ผลิตในเกาหลี'>
+                    박스 전면에 '한국배' 표기 및<br />박스 측면에 'Product of XXX(타국가)'<br />기재로 한국산으로 오인 구매 유도
+                </div>
+            </div>
+
+            <div class="section5-example-item">
+                <div class="section5-example-item-image-container">
+                    <img src="./images/section5_example3.png" style="width: 7.25rem;" alt="realkfood-example3">
+                </div>
+                <div class="section5-example-item-text imedia-text-content"
+                    data-language-ko="'배추김치' 한글 표기 및<br/>태극기 삽입으로 소비자에게<br/>한국산으로 혼동 유도"
+                    data-language-zh="通过'辛奇'韩文标识及太极旗图案伪装韩国产品"
+                    data-language-vi='Ghi "Kimchi cải thảo" bằng tiếng Hàn và chèn cờ Hàn Quốc để khiến người tiêu dùng nhầm là hàng Hàn Quốc'
+                    data-language-th='ใช้คำว่า 배추김치(กิมจิผักกาดขาว) พร้อมติดธงชาติเกาหลีบนฉลาก ทำให้ผู้บริโภคเข้าใจผิดว่าเป็นผลิตภัณฑ์ที่ผลิตในเกาหลี'>
+                    '배추김치' 한글 표기 및<br />태극기 삽입으로 소비자에게<br />한국산으로 혼동 유도
+                </div>
+            </div>
+
+
+        </div>
+        <div class="show-on-ko" style="height: 10.5rem;">
+        </div>
+        <div style="margin-top: 2.5rem;display: flex; gap: 3.25rem; justify-content: center; align-items: center;">
+            <img src="./images/foot_logo.png" alt="realkfood-example4" style="width: 10.9375rem;" class="show-on-ko">
+            <img src="./images/foot_logo_en.png" alt="realkfood-example4" style="width: 10.9375rem;"
+                class="dont-show-on-ko">
+            <img src="./images/at.png" alt="realkfood-example4" style="width: 10.9375rem;" class="show-on-ko">
+            <img src="./images/at_en.png" alt="realkfood-example4" style="width: 10.9375rem;" class="dont-show-on-ko">
+        </div>
+    </div>
+    <!-- floating menu -->
+    <div class="imedia-realkfood-floating-menu">
+        <button class="imedia-realkfood-floating-menu-button" data-language="ko" onclick="onClickButton('ko')">
+            KO
+        </button>
+        <button class="imedia-realkfood-floating-menu-button" data-language="zh" onclick="onClickButton('zh')">
+            CN
+        </button>
+        <button class="imedia-realkfood-floating-menu-button" data-language="vi" onclick="onClickButton('vi')">
+            VN
+        </button>
+        <button class="imedia-realkfood-floating-menu-button" data-language="th" onclick="onClickButton('th')">
+            EN
+        </button>
+    </div>
+</body>
+
+
+<script>
+    const supportedLanguages = ["ko", "zh", "vi", "th"]; // vi로 수정
+    var iMediaLang = navigator.language.split("-")[0].toLowerCase();
+    console.log("lang", iMediaLang);
+
+    if (!iMediaLang || !supportedLanguages.includes(iMediaLang)) {
+        iMediaLang = "ko";
+        console.log("language not supported, defaulting to ko");
+    }
+
+
+
+    const floatingMenuButtons = document.querySelectorAll(
+        ".imedia-realkfood-floating-menu-button"
+    );
+
+    const updateStyles = (lang) => {
+        // body에 언어별 클래스 추가/제거
+        document.body.className = document.body.className.replace(/\blang-\w+\b/g, '');
+        document.body.classList.add(`lang-${lang}`);
+    };
+
+    window.onClickButton = (lang) => {
+        updateShowOnKo(lang);
+        updateTexts(lang);
+        updateStyles(lang); // 스타일 업데이트 추가
+    }
+
+
+
+    const updateTexts = (lang) => {
+        const allTexts = document.querySelectorAll(".imedia-text-content");
+        allTexts.forEach((el) => {
+            const wanted = el.getAttribute('data-language-' + lang);
+            const fallback = el.getAttribute("data-language-ko") || el.textContent;
+            el.innerHTML = wanted || fallback;
+        });
+
+
+        window.onClickRealkfoodButton = () => {
+            switch (lang) {
+                case "ko":
+                    window.open("https://answer.moaform.com/answers/MmAyw5", "_blank");
+                    break;
+                case "zh":
+                    window.open("https://wj.qq.com/s2/24168296/a6a1/", "_blank");
+                    break;
+                case "vi":
+                    window.open("https://moaform.com/q/XIStF8", "_blank");
+                    break;
+                case "th":
+                    window.open("https://moaform.com/q/2X1AC1", "_blank");
+                    break;
+            }
+        }
+    };
+
+    const updateShowOnKo = (lang) => {
+        if (lang !== "ko") {
+            const elems = document.querySelectorAll(".show-on-ko");
+            elems.forEach((el) => {
+                // backup display value
+                const display = el.style.display;
+                el.style.display = "none";
+                if (display !== "none") {
+                    el.dataset.display = display;
+                }
+            });
+        } else {
+            const elems = document.querySelectorAll(".show-on-ko");
+            elems.forEach((el) => {
+                const display = el.dataset.display;
+                el.style.display = display;
+            });
+        }
+
+        if (lang === "ko") {
+            const elems = document.querySelectorAll(".dont-show-on-ko");
+            elems.forEach((el) => {
+                el.style.display = "none";
+            });
+        } else {
+            const elems = document.querySelectorAll(".dont-show-on-ko");
+            elems.forEach((el) => {
+                el.style.display = "block";
+            });
+        }
+    }
+
+    updateTexts(iMediaLang);
+    updateShowOnKo(iMediaLang);
+    window.onClickRealkfoodButton = () => {
+        switch (iMediaLang) {
+            case "ko":
+                window.open("https://answer.moaform.com/answers/MmAyw5", "_blank");
+                break;
+            case "zh":
+                window.open("https://wj.qq.com/s2/24168296/a6a1/", "_blank");
+                break;
+            case "vi":
+                window.open("https://moaform.com/q/XIStF8", "_blank");
+                break;
+            case "th":
+                window.open("https://moaform.com/q/2X1AC1", "_blank");
+                break;
+        }
+    }
+</script>
+<script>
+    AOS.init({ once: true });
+</script>
+<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+</html>
